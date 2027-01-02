@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Placeholder image">
+  <rect width="640" height="400" fill="#f4f6f9"/>
+  <rect x="24" y="24" width="592" height="352" rx="12" fill="none" stroke="#d1d5db" stroke-width="2" stroke-dasharray="8 8"/>
+  <g fill="#9ca3af">
+    <circle cx="280" cy="172" r="22"/>
+    <path d="M220 264l68-68 44 44 34-34 54 58z"/>
+  </g>
+</svg>

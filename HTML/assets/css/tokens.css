@@ -1,0 +1,256 @@
+/* ==========================================================================
+   Venture Studio Capital Partners — Design Tokens
+   All colours, spacing, typography, radii, shadows, and durations live here.
+   No raw hex or rgba values are permitted outside this file.
+   ========================================================================== */
+
+:root {
+  /* Brand (supplied) */
+  --color-brand-blue: #084fa0;
+  --color-brand-red: #EE2329;
+  --color-surface-base: #FFFFFF;
+  --color-text-primary: #171C24;
+  --color-text-secondary: #687386;
+  --color-surface-soft: #F5F7FA;
+  --color-border: #E5E9EF;
+
+  /* Derived (flagged for client approval) */
+  --color-brand-blue-700: #013A75;
+  --color-blue-tint: rgba(2, 79, 159, 0.08);
+  --color-blue-tint-light: #E3ECF7;          /* hero gradient end */
+  --color-blue-on-dark: #6FA8E8;             /* accessible blue text/lines on charcoal (~6.9:1) */
+  --color-brand-red-600: #D91E24;            /* pill CTA fill with white text (5.0:1) */
+  --color-brand-red-700: #B5171C;
+  --color-ink-900: #171C24;                  /* dark containers, tickers = supplied charcoal */
+  --color-ink-800: #232B38;                  /* raised surface on dark */
+  --color-on-dark: #FFFFFF;
+  --color-on-dark-muted: rgba(255, 255, 255, 0.74);
+  --color-on-dark-90: rgba(255, 255, 255, 0.9);
+  --color-on-dark-60: rgba(255, 255, 255, 0.6);
+  --color-line-on-dark: rgba(255, 255, 255, 0.18);
+  --color-outline-numeral: rgba(255, 255, 255, 0.38);
+  --color-outline-numeral-hover: rgba(255, 255, 255, 0.75);
+  --color-overlay-photo: rgba(23, 28, 36, 0.5);
+  --color-focus: #024F9F;
+  --color-focus-on-dark: #FFFFFF;
+  --color-error: #B42318;
+  --color-success: #067647;
+  --color-transparent: transparent;
+
+  /* Derived component surfaces, rings & scrims */
+  --color-tag-on-dark-bg: rgba(255, 255, 255, 0.08);
+  --color-tag-on-blue-bg: rgba(255, 255, 255, 0.14);
+  --color-icon-on-dark-bg: rgba(255, 255, 255, 0.1);
+  --color-chip-on-dark-bg: rgba(111, 168, 232, 0.16);
+  --color-star-watermark: rgba(255, 255, 255, 0.12);
+  --color-focus-ring-blue: rgba(2, 79, 159, 0.25);
+  --color-focus-ring-error: rgba(180, 35, 24, 0.2);
+  --color-error-bg: rgba(180, 35, 24, 0.08);
+  --color-success-bg: rgba(6, 118, 71, 0.1);
+  --color-scrim-photo: linear-gradient(180deg, rgba(23, 28, 36, 0.05) 35%, rgba(23, 28, 36, 0.76) 100%);
+  --color-scrim-tall: linear-gradient(180deg, rgba(23, 28, 36, 0.1) 25%, rgba(23, 28, 36, 0.82) 100%);
+  --color-placeholder-bg: #171C24;
+  --color-placeholder-stripe: #232B38;
+  --color-placeholder-ink: #E5E9EF;
+  --color-placeholder-surface: linear-gradient(145deg, #171C24 0%, #232B38 58%, #013A75 100%);
+  --color-placeholder-surface-soft: linear-gradient(145deg, #F5F7FA 0%, #E3ECF7 100%);
+  --color-silhouette-bg: #DCE5F2;
+  --color-silhouette-figure: #7E92AE;
+  --color-silhouette-figure-dark: #5B6F8C;
+  --color-avatar-bg: #E3ECF7;
+  --color-avatar-on-dark-bg: #232B38;
+
+  /* Shared tints, overlays & decorative sizing */
+  --color-brand-blue-tint-04: color-mix(in srgb, var(--color-brand-blue) 4%, var(--color-surface-base));
+  --color-brand-blue-tint-06: color-mix(in srgb, var(--color-brand-blue) 6%, var(--color-surface-base));
+  --color-brand-blue-tint-08: color-mix(in srgb, var(--color-brand-blue) 8%, var(--color-surface-base));
+  --color-brand-blue-tint-12: color-mix(in srgb, var(--color-brand-blue) 12%, var(--color-surface-base));
+  --color-brand-blue-tint-16: color-mix(in srgb, var(--color-brand-blue) 16%, var(--color-surface-base));
+  --color-brand-blue-tint-24: color-mix(in srgb, var(--color-brand-blue) 24%, var(--color-surface-base));
+  --color-brand-blue-tint-30: color-mix(in srgb, var(--color-brand-blue) 30%, var(--color-surface-base));
+  --color-grid-line-on-tint: rgba(255, 255, 255, 0.72);
+  --color-scrim-card: linear-gradient(180deg, transparent 35%, color-mix(in srgb, var(--color-ink-900) 86%, transparent) 100%);
+  --color-studio-bg: color-mix(in srgb, var(--color-surface-soft) 80%, var(--color-border));
+  --dot-node-size: 8px;
+
+  /* Single approved gradient (Hero only) */
+  --hero-gradient: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 42%, var(--color-blue-tint-light) 100%);
+
+  /* Typography */
+  --font-display: "Urbanist", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-hero: clamp(2.875rem, 6vw, 5.5rem);        /* 46 -> 88px */
+  --fs-h2: clamp(2.125rem, 4.2vw, 3.75rem);       /* 34 -> 60px */
+  --fs-h3: clamp(1.5rem, 2.2vw, 2rem);
+  --fs-h3-lg: clamp(1.95rem, 2.8vw, 2.6rem);
+  --fs-card-title: 1.5rem;
+  --fs-statement: clamp(1.5rem, 2.6vw, 2.25rem);
+  --fs-vertical: clamp(3rem, 6vw, 5.5rem);
+  --fs-lead: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-body-lg: 1.0625rem;
+  --fs-small: 0.875rem;
+  --fs-micro: 0.8125rem;
+  --fs-tag: 0.8125rem;
+  --fs-ticker: clamp(1.125rem, 1.6vw, 1.5rem);
+  --fs-numeral: clamp(4rem, 9vw, 8rem);           /* outlined statistics */
+  --fs-stat-badge: 2.75rem;
+  --fs-stat-bubble: 2.5rem;
+  --fs-bank-name: 2rem;
+  --fs-spotlight-bio: clamp(1.375rem, 2vw, 1.75rem);
+  --fs-call-number: clamp(1.5rem, 2.2vw, 1.875rem);
+  --fs-mobile-nav: 1.875rem;
+  --lh-tight: 1.04;
+  --lh-heading: 1.1;
+  --lh-snug: 1.25;
+  --lh-body: 1.65;
+  --ls-hero: -0.035em;
+  --ls-h2: -0.03em;
+  --ls-tight: -0.02em;
+  --ls-caps: 0.08em;
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --space-panel-pad: clamp(28px, 5vw, 72px);
+
+  /* Layout */
+  --container-max: 1280px;
+  --gutter-x: 20px;                  /* >=768: 32px, >=1200: 40px */
+  --section-pad-y: 72px;             /* >=768: 96px, >=1200: 120px */
+  --topbar-h: 40px;
+  --header-h: 80px;                  /* scrolled: 68px */
+  --header-h-scrolled: 68px;
+  --mobile-bar-h: 60px;
+  --panel-inset: 12px;               /* >=768: 24px */
+  --ticker-h: 56px;                  /* >=768: 72px */
+  --ticker-blue-h: 56px;             /* >=768: 80px */
+
+  /* Radius */
+  --radius-xs: 6px;
+  --radius-sm: 12px;
+  --radius-btn-sq: 14px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 32px;
+  --radius-arch: 360px;
+  --radius-pill: 999px;
+
+  /* Shadows & Filters */
+  --shadow-header: 0 8px 24px rgba(23, 28, 36, 0.06);
+  --shadow-card: 0 1px 2px rgba(23, 28, 36, 0.05), 0 8px 24px rgba(23, 28, 36, 0.07);
+  --shadow-float: 0 24px 60px rgba(23, 28, 36, 0.22);
+  --shadow-cutout: drop-shadow(0 20px 30px rgba(23, 28, 36, 0.18));
+
+  /* Motion */
+  --dur-fast: 250ms;
+  --dur-med: 350ms;
+  --dur-normal: 450ms;
+  --dur-reveal: 900ms;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-card: 10;
+  --z-card-hover: 25;
+  --z-overlay: 40;
+  --z-header: 100;
+  --z-topbar: 110;
+  --z-mobile-sheet: 120;
+  --z-mobile-bar: 130;
+  --z-backtop: 140;
+  --z-skip: 200;
+
+  /* ------------------------------------------------------------------------
+     Promoted Homepage (V2) Design Tokens
+     Preserves exact V2 palette, type, spacing, radii, motion & layers.
+     ------------------------------------------------------------------------ */
+  /* Colors */
+  --v2-blue: #084fa0;
+  --v2-blue-mid: #084fa0;
+  --v2-deep: #084fa0;
+  --v2-blue-glow: #084fa0;
+  --v2-ice: #C9D2FF;
+  --v2-red: #E31E24;
+  --v2-red-dark: #C2161B;
+  --v2-ink: #111111;
+  --v2-muted: #5E6272;
+  --v2-soft: #EAEEF8;
+  --v2-grey-bg: #F7F7F8;
+  --v2-line: #DDE1F5;
+  --v2-white: #FFFFFF;
+  --v2-on-blue-muted: rgba(255, 255, 255, 0.84);
+  --v2-on-blue-dim: rgba(255, 255, 255, 0.34);
+  --v2-on-blue-line: rgba(255, 255, 255, 0.2);
+  --v2-on-blue-glass: rgba(255, 255, 255, 0.1);
+  --v2-on-blue-glass-hover: rgba(255, 255, 255, 0.16);
+  --v2-backdrop: rgba(10, 14, 52, 0.65);
+  --v2-err: #B42318;
+  --v2-err-bg: #FEF2F2;
+  --v2-ok: #067647;
+  --v2-ok-bg: #ECFDF3;
+
+  /* Typography */
+  --v2-font-display: var(--font-display);
+  --v2-font-body: var(--font-body);
+
+  /* Layout & Spacing */
+  --v2-max: 1280px;
+  --v2-px: 20px;
+  --v2-py: 40px;
+  --v2-r-panel: 20px;
+  --v2-r-input: 12px;
+  --v2-r-pill: 9999px;
+
+  /* Effects & Motion */
+  --v2-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --v2-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --v2-ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --v2-dur: 500ms;
+
+  /* Z-index layers */
+  --v2-z-base: 1;
+  --v2-z-sticky: 20;
+  --v2-z-header: 100;
+  --v2-z-progress: 110;
+  --v2-z-backdrop: 130;
+  --v2-z-sheet: 140;
+  --v2-z-cursor: 200;
+  --v2-z-skip: 250;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter-x: 32px;
+    --section-pad-y: 96px;
+    --panel-inset: 24px;
+    --ticker-h: 72px;
+    --ticker-blue-h: 80px;
+    --v2-px: 32px;
+    --v2-py: 64px;
+    --v2-r-panel: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --v2-px: 48px;
+    --v2-py: 72px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --gutter-x: 40px;
+    --section-pad-y: 120px;
+  }
+}

@@ -1,0 +1,30 @@
+/*
+ * Design tokens for SiteTheme.
+ * Override these variables in a child theme instead of editing parent templates.
+ */
+
+:root {
+	--st-color-bg: var(--wp--preset--color--surface, #ffffff);
+	--st-color-bg-alt: var(--wp--preset--color--surface-alt, #f4f6f9);
+	--st-color-text: var(--wp--preset--color--ink, #111827);
+	--st-color-muted: var(--wp--preset--color--ink-muted, #4b5563);
+	--st-color-border: var(--wp--preset--color--border, #e5e7eb);
+	--st-color-accent: var(--wp--preset--color--accent, #1d4ed8);
+	--st-color-accent-dark: var(--wp--preset--color--accent-dark, #1e3a8a);
+	--st-color-on-accent: #ffffff;
+
+	--st-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--st-container: 1240px;
+	--st-content-max: 760px;
+	--st-gutter: clamp(1rem, 3vw, 2rem);
+
+	--st-radius-sm: 6px;
+	--st-radius-md: 12px;
+	--st-radius-lg: 18px;
+
+	--st-shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.06);
+	--st-shadow-md: 0 8px 24px rgba(17, 24, 39, 0.08);
+
+	--st-header-height: 76px;
+	--st-transition: 180ms ease;
+}

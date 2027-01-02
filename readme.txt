@@ -1,39 +1,20 @@
 === SiteTheme ===
+Contributors: sitetheme
+Requires at least: 6.3
+Tested up to: 7.2
+Requires PHP: 8.1
+Stable tag: 2.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Contributors: automattic
-Tags: custom-background, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready
-
-Requires at least: 4.5
-Tested up to: 5.4
-Requires PHP: 5.6
-Stable tag: 1.0.0
-License: GNU General Public License v2 or later
-License URI: LICENSE
-
-A starter theme called SiteTheme.
-
-== Description ==
-
-Description
-
-== Installation ==
-
-1. In your admin panel, go to Appearance > Themes and click the Add New button.
-2. Click Upload Theme and Choose File, then select the theme's .zip file. Click Install Now.
-3. Click Activate to use your new theme right away.
-
-== Frequently Asked Questions ==
-
-= Does this theme support any plugins? =
-
-SiteTheme includes support for WooCommerce and for Infinite Scroll in Jetpack.
+Clean, brand-neutral global WordPress base theme designed to pair with the SiteCore companion plugin.
 
 == Changelog ==
 
-= 1.0 - May 12 2015 =
-* Initial release
-
-== Credits ==
-
-* Based on Underscores https://underscores.me/, (C) 2012-2020 Automattic, Inc., [GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html)
-* normalize.css https://necolas.github.io/normalize.css/, (C) 2012-2018 Nicolas Gallagher and Jonathan Neal, [MIT](https://opensource.org/licenses/MIT)
+= 2.0.0 =
+* Removed all legacy client branding, templates, and media.
+* Rebuilt thin functions.php bootstrapper loading modular inc/*.php files.
+* Added theme.json (v3), CSS token system, accessible custom header/footer, and Elementor area switcher.
+* Standardized text domain to sitetheme and prefix to sitetheme_.
+* Upgraded requirements to WordPress 6.3+ and PHP 8.1+.
+* Migrated CPTs, settings, and meta boxes into the companion SiteCore plugin.

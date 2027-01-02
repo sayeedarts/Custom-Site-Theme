@@ -1,121 +1,46 @@
 <?php
 /**
- * The main template file
- *
- * This is the most generic template file in a WordPress theme
- * and one of the two required files for a theme (the other being style.css).
- * It is used to display a page when nothing more specific matches a query.
- * E.g., it puts together the home page when no home.php file exists.
- *
- * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
+ * The main template file.
  *
  * @package SiteTheme
  */
 
+defined( 'ABSPATH' ) || exit;
+
 get_header();
+
+$sitetheme_blog_title = is_home() && ! is_front_page() ? single_post_title( '', false ) : __( 'Latest Posts', 'sitetheme' );
+$sitetheme_blog_desc  = is_home() && ! is_front_page() ? (string) get_post_meta( (int) get_option( 'page_for_posts' ), '_title_description', true ) : '';
+
+if ( ! is_front_page() ) {
+	sitetheme_page_banner( $sitetheme_blog_title, $sitetheme_blog_desc );
+}
 ?>
 
-<?php if ( is_home() ) : ?>
+<main id="primary" class="site-main content-section">
+	<div class="site-container">
+		<?php if ( is_front_page() && is_home() ) : ?>
+			<h1 class="page-banner__title" style="margin-bottom:1.5rem;"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></h1>
+		<?php endif; ?>
 
-	<div class="container">
-        <section class="inner-page-header">
-            <div class="inner-title">
-				<h2 class="inner-page-header-title">What We Think</h2>
-                <ul class="site-breadcrumb list-unstyled">
-                    <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a></li>
-                    <li>/</li>
-                    <li><span>What We Think</span></li>
-                </ul>
-            </div>
-
-            <div class="inner-title-description">
-                <?php
-                    // Get the title description
-                    $title_description = get_post_meta(get_the_ID(), '_title_description', true);
-
-                    // Check if the title description is set and display it
-                    if (!empty($title_description)) {
-                        echo '<div class="title-description">';
-                        echo esc_html($title_description);
-                        echo '</div>';
-                    }
-                ?>
-            </div>
-        </section>
-    </div>
-
-
-    
-	<?php elseif ( !is_front_page() ) : ?>
-
-
-    <div class="container">
-        <section class="inner-page-header">
-            <div class="inner-title">
-                <?php the_title( '<h2 class="inner-page-header-title">', '</h2>' ); ?>
-                <ul class="site-breadcrumb list-unstyled">
-                    <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Home</a></li>
-                    <li>/</li>
-                    <li><span><?php the_title();?></span></li>
-                </ul>
-            </div>
-
-            <div class="inner-title-description">
-                <?php
-                    // Get the title description
-                    $title_description = get_post_meta(get_the_ID(), '_title_description', true);
-
-                    // Check if the title description is set and display it
-                    if (!empty($title_description)) {
-                        echo '<div class="title-description">';
-                        echo esc_html($title_description);
-                        echo '</div>';
-                    }
-                ?>
-            </div>
-        </section>
-    </div>
-<?php endif; ?>
-
-
-
-	<main id="primary" class="site-main">
-
-		<?php
-		if ( have_posts() ) :
-
-			if ( is_home() && ! is_front_page() ) :
-				?>
-				<header>
-					<h1 class="page-title screen-reader-text"><?php single_post_title(); ?></h1>
-				</header>
+		<?php if ( have_posts() ) : ?>
+			<div class="archive-grid">
 				<?php
-			endif;
+				while ( have_posts() ) :
+					the_post();
+					get_template_part( 'template-parts/archive-card' );
+				endwhile;
+				?>
+			</div>
 
-			/* Start the Loop */
-			while ( have_posts() ) :
-				the_post();
-
-				/*
-				 * Include the Post-Type-specific template for the content.
-				 * If you want to override this in a child theme, then include a file
-				 * called content-___.php (where ___ is the Post Type name) and that will be used instead.
-				 */
-				get_template_part( 'template-parts/content', get_post_type() );
-
-			endwhile;
-
-			the_posts_navigation();
-
-		else :
-
-			get_template_part( 'template-parts/content', 'none' );
-
-		endif;
-		?>
-
-	</main><!-- #main -->
+			<div class="site-pagination">
+				<?php the_posts_pagination(); ?>
+			</div>
+		<?php else : ?>
+			<?php get_template_part( 'template-parts/content', 'none' ); ?>
+		<?php endif; ?>
+	</div>
+</main>
 
 <?php
-//get_sidebar();
 get_footer();
